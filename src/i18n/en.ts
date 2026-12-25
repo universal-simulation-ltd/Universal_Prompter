@@ -143,6 +143,7 @@ const remote = {
 const tune = {
   size: 'Text size',
   size_auto: 'To suit the screen',
+  size_fit: 'Fit', // the same, short, for the wheel
   size_px: '{size} px',
   width: 'Text width',
   percent: '{n}%',

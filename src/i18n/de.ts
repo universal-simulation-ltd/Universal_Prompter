@@ -135,6 +135,7 @@ Wenn du bereit bist, füge deinen eigenen Text ein und drück auf Start.`,
   tune: {
     size: 'Textgröße',
     size_auto: 'Passend zum Bildschirm',
+    size_fit: 'Passend',
     size_px: '{size} px',
     width: 'Textbreite',
     percent: '{n} %',

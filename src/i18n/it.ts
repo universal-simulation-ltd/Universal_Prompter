@@ -135,6 +135,7 @@ Quando vuoi, incolla le tue parole e premi Inizia.`,
   tune: {
     size: 'Dimensione del testo',
     size_auto: 'Adatta allo schermo',
+    size_fit: 'Adatta',
     size_px: '{size} px',
     width: 'Larghezza del testo',
     percent: '{n}%',

@@ -135,6 +135,7 @@ Cuando quieras, pega tus propias palabras y pulsa Empezar.`,
   tune: {
     size: 'Tamaño del texto',
     size_auto: 'Según la pantalla',
+    size_fit: 'Ajustado',
     size_px: '{size} px',
     width: 'Ancho del texto',
     percent: '{n} %',

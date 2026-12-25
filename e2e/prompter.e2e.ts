@@ -169,3 +169,14 @@ test('nothing outside opens a connection unless the phone is asked for', async (
   await page.waitForTimeout(1500)
   expect(sockets.filter((u) => u.includes('/rtc/'))).toEqual([])
 })
+
+test('a size chosen on the wheel in Tune this app is kept', async ({ page }) => {
+  await page.goto('./')
+  await page.getByRole('button', { name: /tune/i }).first().click()
+  await page.getByTestId('tune-size').click()
+  await page.getByTestId('tune-rows').getByText('28 px', { exact: true }).click()
+  await expect(page.getByTestId('tune-size')).toContainText('28 px')
+  await page.reload()
+  await page.getByRole('button', { name: /tune/i }).first().click()
+  await expect(page.getByTestId('tune-size')).toContainText('28 px')
+})

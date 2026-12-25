@@ -1,6 +1,6 @@
 // This app's rows in Tune this app. They render inside the suite's own panel.
 import { useContext, useEffect, useId, useState, type ReactNode } from 'react'
-import { MENU, PreferencesThemeContext, RadioGroup, Tick, WheelSheet } from '@unisim/sdk'
+import { MENU, PreferencesThemeContext, RadioGroup, Tick, ValueWheel } from '@unisim/sdk'
 import { SizeIcon, WidthIcon } from './icons.tsx'
 import { ACTIONS, actionFor, assignKey, keyName, type Action } from '../lib/keys.ts'
 import { COLOURS, COLOUR_NAMES, COUNTDOWNS, SIZES, WIDTHS, setSettings, useSettings, type ColourName } from '../stores/settings.ts'
@@ -12,9 +12,28 @@ export default function TuneRows() {
   const [wheel, setWheel] = useState<'size' | 'width' | null>(null)
   const sizeText = (v: number | null) => (v === null ? t('tune.size_auto') : t('tune.size_px', { size: v }))
   return (
-    <div className="space-y-4 py-1" data-testid="tune-rows">
-      <Row label={t('tune.size')} value={sizeText(s.size)} onClick={() => setWheel('size')} testId="tune-size" />
-      <Row label={t('tune.width')} value={t('tune.percent', { n: s.width })} onClick={() => setWheel('width')} testId="tune-width" />
+    <div className="flex flex-col gap-4 py-1" data-testid="tune-rows">
+      {/* The wheels open in the panel itself: a sheet would come up behind it. */}
+      <Row label={t('tune.size')} value={sizeText(s.size)} open={wheel === 'size'} onClick={() => setWheel(wheel === 'size' ? null : 'size')} testId="tune-size">
+        <ValueWheel<number | null>
+          label={t('tune.size')}
+          values={[null, ...SIZES]}
+          value={s.size}
+          format={(v) => (v === null ? t('tune.size_fit') : sizeText(v))}
+          icon={(v) => <SizeIcon at={v === null ? 0.5 : SIZES.indexOf(v as (typeof SIZES)[number]) / (SIZES.length - 1)} />}
+          onChange={(size) => setSettings({ size })}
+        />
+      </Row>
+      <Row label={t('tune.width')} value={t('tune.percent', { n: s.width })} open={wheel === 'width'} onClick={() => setWheel(wheel === 'width' ? null : 'width')} testId="tune-width">
+        <ValueWheel<number>
+          label={t('tune.width')}
+          values={WIDTHS}
+          value={s.width}
+          format={(n) => t('tune.percent', { n })}
+          icon={(n) => <WidthIcon percent={n} />}
+          onChange={(width) => setSettings({ width })}
+        />
+      </Row>
       <RadioGroup<ColourName>
         label={t('tune.colours')}
         value={s.colours}
@@ -38,41 +57,20 @@ export default function TuneRows() {
       <TickRow label={t('tune.mirror_h')} checked={s.mirrorH} onChange={(mirrorH) => setSettings({ mirrorH })} testId="tune-mirror" />
       <TickRow label={t('tune.mirror_v')} checked={s.mirrorV} onChange={(mirrorV) => setSettings({ mirrorV })} testId="tune-flip" />
       <Keys />
-      {wheel === 'size' && (
-        <WheelSheet<number | null>
-          title={t('tune.size')}
-          label={t('tune.size')}
-          values={[null, ...SIZES]}
-          value={s.size}
-          format={sizeText}
-          icon={(v) => <SizeIcon at={v === null ? 0.5 : SIZES.indexOf(v as (typeof SIZES)[number]) / (SIZES.length - 1)} />}
-          onChange={(size) => setSettings({ size })}
-          onClose={() => setWheel(null)}
-        />
-      )}
-      {wheel === 'width' && (
-        <WheelSheet<number>
-          title={t('tune.width')}
-          label={t('tune.width')}
-          values={WIDTHS}
-          value={s.width}
-          format={(n) => t('tune.percent', { n })}
-          icon={(n) => <WidthIcon percent={n} />}
-          onChange={(width) => setSettings({ width })}
-          onClose={() => setWheel(null)}
-        />
-      )}
     </div>
   )
 }
 
-function Row({ label, value, onClick, testId }: { label: string; value: string; onClick: () => void; testId: string }) {
+function Row({ label, value, open, onClick, testId, children }: { label: string; value: string; open: boolean; onClick: () => void; testId: string; children: ReactNode }) {
   const p = MENU[useContext(PreferencesThemeContext)]
   return (
-    <button type="button" onClick={onClick} data-testid={testId} className="flex w-full items-center justify-between gap-3 text-left text-[13px]" style={{ color: p.body }}>
-      <span>{label}</span>
-      <span className="rounded-md px-2.5 py-1.5 font-semibold" style={{ background: p.rowHover, color: p.rowHoverText }}>{value}</span>
-    </button>
+    <div style={{ color: p.body }}>
+      <button type="button" onClick={onClick} data-testid={testId} aria-expanded={open} className="flex w-full items-center justify-between gap-3 text-left text-[13px]">
+        <span>{label}</span>
+        <span className="rounded-md border border-slate-400 px-2.5 py-1.5 font-semibold">{value}</span>
+      </button>
+      {open && <div className="mt-3 min-w-0 overflow-hidden">{children}</div>}
+    </div>
   )
 }
 

@@ -135,6 +135,7 @@ Quando quiser, cole o seu próprio texto e aperte Começar.`,
   tune: {
     size: 'Tamanho do texto',
     size_auto: 'De acordo com a tela',
+    size_fit: 'Ajustado',
     size_px: '{size} px',
     width: 'Largura do texto',
     percent: '{n}%',

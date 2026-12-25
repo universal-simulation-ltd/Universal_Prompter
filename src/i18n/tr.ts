@@ -135,6 +135,7 @@ Hazır olduğunda kendi metnini yapıştır ve Başlat’a bas.`,
   tune: {
     size: 'Metin boyutu',
     size_auto: 'Ekrana uygun',
+    size_fit: 'Uygun',
     size_px: '{size} px',
     width: 'Metin genişliği',
     percent: '%{n}',
