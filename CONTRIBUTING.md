@@ -1,4 +1,4 @@
-# Contributing to Universal Painter
+# Contributing to Universal Prompter
 
 Bug reports, ideas and pull requests are all welcome. This is a small project,
 so the most useful thing you can send is a clear description of what you did and
@@ -6,7 +6,7 @@ what happened instead of what you expected.
 
 ## Licensing your contribution
 
-Universal Painter is licensed under the **GNU Affero General
+Universal Prompter is licensed under the **GNU Affero General
 Public License, version 3 or later**, with one additional permission that allows
 the app to be distributed through curated application stores. See
 [`LICENSE`](LICENSE).

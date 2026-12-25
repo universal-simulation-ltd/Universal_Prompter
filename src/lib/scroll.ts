@@ -98,6 +98,10 @@ export class Player {
     return Math.min(this.total, Math.max(0, s))
   }
 
+  placeAt(seconds: number): Place {
+    return this.timeline.placeAt(seconds)
+  }
+
   place(now: number): Place {
     return this.timeline.placeAt(this.seconds(now))
   }

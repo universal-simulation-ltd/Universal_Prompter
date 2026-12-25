@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* `dark:` follows a class on <html>, not the device: an app opens light and
+   goes dark when the person says so (stores/themeStore.ts). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html, body { margin: 0; }
+html.dark { background-color: #020617; }
+/* No scrollbar beside the words. */
+html.pr-reading { overflow: hidden; background-color: #000; }
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* iOS zooms in on a focused control under 16px and never zooms back out. */
+@media (pointer: coarse) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range'])
+       :not([type='color']):not([type='file']):not([type='button'])
+       :not([type='submit']):not([type='reset']),
+  textarea, select { font-size: max(16px, 1em) !important; }
+}
+
+/* ── The prompter ───────────────────────────────────────────────────────── */
+
+.pr-prompter {
+  position: relative;
+  overflow: hidden;
+  outline: none;
+  background: #000;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.pr-page { position: fixed; inset: 0; height: 100dvh; z-index: 50; }
+.pr-fill { height: 100vh; }
+
+.pr-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+}
+.pr-stage:active { cursor: grabbing; }
+.pr-prompter[data-controls='hidden'] .pr-stage { cursor: none; }
+
+.pr-flip { position: absolute; inset: 0; }
+.pr-text { position: absolute; top: 0; }
+.pr-layer { position: relative; will-change: transform; font-weight: 600; }
+/* `start` is the paragraph's own side: right for Arabic and Hebrew. */
+.pr-line { margin: 0; padding-bottom: 0.7em; text-align: start; overflow-wrap: anywhere; }
+.pr-pause { padding-bottom: 0.7em; text-align: center; opacity: 0.45; font-size: 0.6em; }
+
+/* The line to read, marked from both sides. */
+.pr-marks { position: absolute; inset-inline: 0; height: 0; pointer-events: none; }
+.pr-marks span { position: absolute; top: -0.7rem; border-block: 0.7rem solid transparent; }
+.pr-marks span:first-child { left: 0; border-left: 1rem solid #f97316; }
+.pr-marks span:last-child { right: 0; border-right: 1rem solid #f97316; }
+
+.pr-count {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: min(40vh, 40vw); font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.pr-end { position: absolute; inset-inline: 0; top: 45%; text-align: center; font-size: clamp(1.25rem, 5vw, 2.5rem); opacity: 0.6; }
+
+.pr-strip {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.6rem max(0.75rem, env(safe-area-inset-right)) calc(0.6rem + env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.92);
+  transition: opacity 250ms, transform 250ms;
+}
+.pr-prompter[data-controls='hidden'] .pr-strip:not(:has(:focus-visible)) { opacity: 0; transform: translateY(30%); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .pr-strip { transition: none; } }
+
+.pr-note { margin: 0 0 0.4rem; font-size: 0.8rem; text-align: center; }
+.pr-progress { display: flex; align-items: center; gap: 0.75rem; font-size: 0.8rem; max-width: 60rem; margin: 0 auto; }
+.pr-progress input { flex: 1; min-width: 0; height: 1.5rem; margin: 0; accent-color: #f97316; }
+.pr-buttons { display: flex; align-items: center; justify-content: center; gap: 0.35rem; margin-top: 0.25rem; }
+.pr-pair { display: inline-flex; align-items: center; }
+.pr-key {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+  min-width: 2.75rem; height: 2.75rem; padding: 0 0.5rem;
+  border: 0; border-radius: 0.75rem; background: transparent; color: inherit; font: inherit; font-size: 0.9rem; cursor: pointer;
+  touch-action: manipulation;
+}
+.pr-key:hover { background: rgba(255, 255, 255, 0.14); }
+.pr-key:focus-visible { outline: 2px solid #fdba74; }
+.pr-key[aria-pressed='true'] { background: #9a3412; }
+.pr-key[data-main='true'] { background: #c2410c; min-width: 3.5rem; }
+.pr-key[data-main='true']:hover { background: #9a3412; }
+@media (max-width: 560px) {
+  .pr-key[data-wide='true'] { display: none; }
+  .pr-key { min-width: 2.5rem; padding: 0 0.3rem; }
+  .pr-buttons { gap: 0.1rem; justify-content: space-between; }
+}
+/* A small floating window: the words matter more than the strip. */
+@media (max-height: 420px) {
+  .pr-strip { padding-block: 0.25rem; }
+  .pr-key { height: 2.25rem; }
+  .pr-progress input { height: 1rem; }
+}

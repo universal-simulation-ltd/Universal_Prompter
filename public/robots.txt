@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://opensource.unisim.co.uk/palspayin/sitemap.xml
+Sitemap: https://opensource.unisim.co.uk/prompter/sitemap.xml
