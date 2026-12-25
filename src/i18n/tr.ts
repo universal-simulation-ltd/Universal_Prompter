@@ -57,7 +57,7 @@ export const tr: Draft = {
     privacy: 'Metnin bu cihazda kalır. Telefonunda dokundukların sunucumuzdan geçer.',
     example_text: `Merhaba, izlediğin için teşekkürler.
 
-Bu, Universal Prompter. Kelimeler senin konuşma hızında ekranda yukarı kayar, yanlardaki oklar da okunacak satırı gösterir.
+Bu, Universal Prompter. Kelimeler senin ayarladığın hızda ekranda yukarı kayar, yanlardaki oklar da okunacak satırı gösterir.
 
 [pause]
 

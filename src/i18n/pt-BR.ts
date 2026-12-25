@@ -57,7 +57,7 @@ export const ptBR: Draft = {
     privacy: 'Seu roteiro fica neste aparelho. O que você toca no celular passa pelo nosso servidor.',
     example_text: `Olá, e obrigado por assistir.
 
-Este é o Universal Prompter. As palavras sobem na tela na velocidade em que você fala, e as setas dos lados mostram a linha que você deve ler.
+Este é o Universal Prompter. As palavras sobem na tela na velocidade que você escolher, e as setas dos lados mostram a linha que você deve ler.
 
 [pause]
 

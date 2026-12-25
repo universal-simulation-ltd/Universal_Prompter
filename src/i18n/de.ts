@@ -57,7 +57,7 @@ export const de: Draft = {
     privacy: 'Dein Text bleibt auf diesem Gerät. Was du auf dem Handy antippst, läuft über unseren Server.',
     example_text: `Hallo und danke fürs Zuschauen.
 
-Das ist Universal Prompter. Die Wörter laufen in deinem Sprechtempo über den Bildschirm, und die Pfeile an den Seiten zeigen die Zeile, die du gerade liest.
+Das ist Universal Prompter. Die Wörter laufen in dem Tempo, das du einstellst, über den Bildschirm, und die Pfeile an den Seiten zeigen die Zeile, die du gerade liest.
 
 [pause]
 

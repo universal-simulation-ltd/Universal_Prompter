@@ -57,7 +57,7 @@ export const it: Draft = {
     privacy: 'Il tuo testo resta su questo dispositivo. Quello che tocchi sul telefono passa dal nostro server.',
     example_text: `Ciao, e grazie per aver aperto questo video.
 
-Questo è Universal Prompter. Le parole scorrono alla velocità con cui parli, e le frecce ai lati indicano la riga da leggere.
+Questo è Universal Prompter. Le parole scorrono alla velocità che scegli, e le frecce ai lati indicano la riga da leggere.
 
 [pause]
 

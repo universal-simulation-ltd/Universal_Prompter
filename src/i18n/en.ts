@@ -60,7 +60,7 @@ const scripts = {
   privacy: 'Your script stays on this device. Button presses from your phone pass through our server.',
   example_text: `Hello, and thank you for watching.
 
-This is Universal Prompter. The words roll up the screen at the speed you speak, and the arrows at the side show the line to read.
+This is Universal Prompter. The words roll up the screen at the speed you set, and the arrows at the side show the line to read.
 
 [pause]
 

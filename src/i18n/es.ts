@@ -57,7 +57,7 @@ export const es: Draft = {
     privacy: 'Tu guion se queda en este dispositivo. Lo que tocas en el móvil pasa por nuestro servidor.',
     example_text: `Hola, y gracias por ver este vídeo.
 
-Esto es Universal Prompter. Las palabras suben por la pantalla a la velocidad a la que hablas, y las flechas de los lados marcan la línea que toca leer.
+Esto es Universal Prompter. Las palabras suben por la pantalla a la velocidad que elijas, y las flechas de los lados marcan la línea que toca leer.
 
 [pause]
 

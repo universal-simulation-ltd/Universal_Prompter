@@ -57,7 +57,7 @@ export const fr: Draft = {
     privacy: 'Votre texte reste sur cet appareil. Ce que vous touchez sur le téléphone passe par notre serveur.',
     example_text: `Bonjour, et merci de regarder cette vidéo.
 
-Voici Universal Prompter. Les mots défilent à la vitesse à laquelle vous parlez, et les flèches sur les côtés montrent la ligne à lire.
+Voici Universal Prompter. Les mots défilent à la vitesse que vous choisissez, et les flèches sur les côtés montrent la ligne à lire.
 
 [pause]
 

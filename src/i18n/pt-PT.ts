@@ -57,7 +57,7 @@ export const ptPT: Draft = {
     privacy: 'O seu guião fica neste dispositivo. O que toca no telemóvel passa pelo nosso servidor.',
     example_text: `Olá, e obrigado por assistir.
 
-Este é o Universal Prompter. As palavras sobem no ecrã à velocidade a que fala, e as setas dos lados mostram a linha a ler.
+Este é o Universal Prompter. As palavras sobem no ecrã à velocidade que escolher, e as setas dos lados mostram a linha a ler.
 
 [pause]
 
