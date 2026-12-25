@@ -49,15 +49,14 @@ They could not read it. Press **Disconnect** and the screen stops listening to t
 - **What's new,** and whether there is a newer version, from
   changelog.unisim.co.uk.
 - **Your UNI·SIM sign-in, if you already have one in this browser.** Your language
-  and colour choices come with you, and one line is recorded: that this account
-  opened Universal Prompter. It says nothing about your scripts. Signed out,
-  nothing is recorded (`UsageTracker` in [`src/main.tsx`](src/main.tsx)).
+  and colour choices come with you, and changes you make to them are saved to
+  your account. So is this app's name, once, in the list of apps those choices
+  apply to. Your scripts are not. Signed out, none of this is sent.
 
-Beyond that one line there are no analytics. There are no adverts, and nothing
-follows you to other sites. The app never asks for your
-camera or microphone, and its policy forbids it to
-([`public/_headers`](public/_headers)). That file also lists every address the
-page may talk to.
+There are no analytics, no adverts and no tracking: visits aren't counted, signed
+in or not. The app never asks for your camera or microphone, and its policy
+forbids it to ([`public/_headers`](public/_headers)). That file also lists every
+address the page may talk to.
 
 ## See it for yourself
 
