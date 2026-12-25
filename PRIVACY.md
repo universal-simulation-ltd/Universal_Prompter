@@ -53,7 +53,8 @@ They could not read it. Press **Disconnect** and the screen stops listening to t
   opened Universal Prompter. It says nothing about your scripts. Signed out,
   nothing is recorded (`UsageTracker` in [`src/main.tsx`](src/main.tsx)).
 
-There are no analytics, no adverts and no tracking. The app never asks for your
+Beyond that one line there are no analytics. There are no adverts, and nothing
+follows you to other sites. The app never asks for your
 camera or microphone, and its policy forbids it to
 ([`public/_headers`](public/_headers)). That file also lists every address the
 page may talk to.

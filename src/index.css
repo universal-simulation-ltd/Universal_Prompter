@@ -79,6 +79,11 @@ body {
 .pr-prompter[data-controls='hidden'] .pr-strip:not(:has(:focus-visible)) { opacity: 0; transform: translateY(30%); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .pr-strip { transition: none; } }
 
+.pr-hint { display: flex; align-items: center; justify-content: center; gap: 0.25rem; }
+.pr-hint button {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 2rem; height: 2rem;
+  border: 0; border-radius: 0.5rem; background: transparent; color: inherit; cursor: pointer;
+}
 .pr-note { margin: 0 0 0.4rem; font-size: 0.8rem; text-align: center; }
 .pr-progress { display: flex; align-items: center; gap: 0.75rem; font-size: 0.8rem; max-width: 60rem; margin: 0 auto; }
 .pr-progress input { flex: 1; min-width: 0; height: 1.5rem; margin: 0; accent-color: #f97316; }

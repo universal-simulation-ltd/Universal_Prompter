@@ -2,6 +2,7 @@
 // reading is going and whether the two are still talking.
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Button, WheelSheet } from '@unisim/sdk'
+import Hint from './Hint.tsx'
 import ProductLogo from './Header/ProductLogo.tsx'
 import { BackIcon, BlankIcon, DialIcon, ForwardIcon, MirrorIcon, PauseIcon, PlayIcon, RestartIcon } from './icons.tsx'
 import { useAwake } from '../lib/awake.ts'
@@ -133,7 +134,7 @@ function Controls({ code, onForget }: { code: string; onForget: () => void }) {
         {status === 'waiting' && longWait && <Help text={t('remote.waiting_long')}><Button rank="quiet" onClick={onForget}>{t('remote.other_code')}</Button></Help>}
         {usable && s.mode === 'empty' && <p className="text-lg">{t('remote.empty')}</p>}
         {usable && s.mode !== 'empty' && <Place state={s} heard={state!.heard} />}
-        {maySleep && paired && <p className="text-sm text-slate-600 dark:text-slate-400">{t('prompter.no_awake')}</p>}
+        {maySleep && paired && <Hint id="awake" className="text-sm text-slate-600 dark:text-slate-400">{t('prompter.no_awake')}</Hint>}
       </div>
 
       {/* The bottom half, in reach of a thumb. */}

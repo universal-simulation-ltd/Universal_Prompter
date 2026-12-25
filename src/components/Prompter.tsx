@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { WheelSheet } from '@unisim/sdk'
 import Stage from './Stage.tsx'
+import Hint from './Hint.tsx'
 import { BackIcon, BlankIcon, CloseIcon, DialIcon, ForwardIcon, MinusIcon, MirrorIcon, PauseIcon, PlayIcon, PlusIcon, RestartIcon } from './icons.tsx'
 import { useAwake } from '../lib/awake.ts'
 import type { Action } from '../lib/keys.ts'
@@ -72,7 +73,7 @@ export default function Prompter({ win, float = false, className }: { win: Windo
     >
       <Stage win={win} screenWidth={screenWidth} onTap={onTap} />
       <div className="pr-strip" data-testid="strip">
-        {maySleep && <p className="pr-note">{t('prompter.no_awake')}</p>}
+        {maySleep && <Hint id="awake" className="pr-note">{t('prompter.no_awake')}</Hint>}
         <Progress win={win} />
         <div className="pr-buttons">
           <Key label={t('prompter.leave')} onClick={does('leave')}><CloseIcon /></Key>

@@ -2,6 +2,7 @@
 // scripts already here.
 import { useMemo, useRef, useState } from 'react'
 import { Button, Chip, SelectCheckbox, SelectionBar, SwipeGroup, SwipeRow, useMediaQuery, useSelection, useUndo } from '@unisim/sdk'
+import Hint from './Hint.tsx'
 import PairCard from './PairCard.tsx'
 import { BinIcon, CopyIcon, FileIcon, FloatIcon, PhoneIcon, PlayIcon, PlusIcon } from './icons.tsx'
 import { backupText, readBackup, type Script } from '../lib/library.ts'
@@ -73,7 +74,7 @@ export default function ScriptsPage({ onFloat, onRemote }: { onFloat: () => void
           {nothing
             ? <button type="button" className="font-medium text-orange-700 underline-offset-2 hover:underline dark:text-orange-400" data-testid="see-example" onClick={() => addExample(t('scripts.example_text'))}>{t('scripts.see_example')}</button>
             : <span data-testid="counts" className="tabular-nums">{t.plural('common.words', words)} · {t('scripts.running_time', { time: clock(seconds) })}</span>}
-          <span className="sm:ml-auto">{t('scripts.pause_tip')}</span>
+          <Hint id="pause" className="sm:ml-auto">{t('scripts.pause_tip')}</Hint>
         </div>
         {failed && <p role="alert" className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800 dark:bg-red-950 dark:text-red-200">{t('scripts.save_failed')}</p>}
       </section>

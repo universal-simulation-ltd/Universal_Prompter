@@ -180,3 +180,12 @@ test('a size chosen on the wheel in Tune this app is kept', async ({ page }) => 
   await page.getByRole('button', { name: /tune/i }).first().click()
   await expect(page.getByTestId('tune-size')).toContainText('28 px')
 })
+
+test('a hint put away stays away', async ({ page }) => {
+  await page.goto('./')
+  await page.getByTestId('hint-pause').getByRole('button').click()
+  await expect(page.getByTestId('hint-pause')).toHaveCount(0)
+  await page.reload()
+  await expect(page.getByTestId('script')).toBeVisible()
+  await expect(page.getByTestId('hint-pause')).toHaveCount(0)
+})
