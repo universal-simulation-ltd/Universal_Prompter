@@ -27,7 +27,6 @@ installBoxStyles()
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    {/* @ts-expect-error -- goes when @unisim/sdk's ProductCode has 'prompter'. Nothing here writes the code to a table that checks it. */}
     <UniversalProvider config={universalConfig}>
       <I18nRoot>
         <App />

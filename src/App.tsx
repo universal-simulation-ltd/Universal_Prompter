@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { UniversalAppsNavBar, DEFAULT_UNIVERSAL_APPS_PRODUCTS, UpdateNotice, type AboutAppConfig, type SuiteProduct } from '@unisim/sdk'
+import { UniversalAppsNavBar, DEFAULT_UNIVERSAL_APPS_PRODUCTS, UpdateNotice, type AboutAppConfig } from '@unisim/sdk'
 import ProductLogo from './components/Header/ProductLogo.tsx'
 import FloatWindow from './components/FloatWindow.tsx'
 import Prompter from './components/Prompter.tsx'
@@ -28,14 +28,6 @@ function aboutIn(t: Translator): AboutAppConfig {
     credits,
     noticesHref: `${REPO_URL}/blob/main/THIRD-PARTY-NOTICES.md`,
   }
-}
-
-/** The suite's list, with this app in it even if the SDK in use is older than the app. Goes when the SDK's own list has it. */
-function productsWith(desc: string): SuiteProduct[] {
-  const known = DEFAULT_UNIVERSAL_APPS_PRODUCTS as SuiteProduct[]
-  if (known.some((p) => p.id === 'prompter')) return known
-  const mine: SuiteProduct = { id: 'prompter', name: 'Universal Prompter', desc, href: 'https://opensource.unisim.co.uk/prompter', glyph: <ProductLogo />, category: 'everyday-plus' }
-  return [...known, mine]
 }
 
 /** `?c=CODE&remote=1` is the phone's page. Without a code it asks for one. */
@@ -107,7 +99,7 @@ function Screen({ onRemote }: { onRemote: () => void }) {
           }}
           product="prompter"
           appName="Universal Prompter"
-          products={productsWith(t('app.tagline'))}
+          products={DEFAULT_UNIVERSAL_APPS_PRODUCTS}
           theme={theme}
           productLogo={<ProductLogo />}
           productHomeHref={import.meta.env.BASE_URL}
