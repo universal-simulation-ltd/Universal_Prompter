@@ -128,7 +128,7 @@ test('a second phone takes over, and the first can take it back', async ({ page,
   await expect(second.getByTestId('remote-status')).toHaveText('Another device is the remote now.')
 })
 
-test('a typed code works, and a wrong one says what to do', async ({ page, context }) => {
+test('a typed code works, and a wrong one says what to do', async ({ page, context, browserName }) => {
   const { code } = await pair(page, context)
   const other = await context.newPage()
   await other.goto('?remote=1')
@@ -136,7 +136,8 @@ test('a typed code works, and a wrong one says what to do', async ({ page, conte
   await other.getByTestId('code-input').fill(code.toLowerCase())
   await other.getByRole('button', { name: 'Connect' }).click()
   await expect(other.getByTestId('remote-status')).toHaveText('Connected')
-  await other.goto('?c=ZZZZZ2&remote=1')
+  // A code of its own for each browser: run side by side, they share the room.
+  await other.goto(`?c=ZZZZZ${{ chromium: 2, webkit: 3, firefox: 4 }[browserName]}&remote=1`)
   await expect(other.getByTestId('remote-help')).toContainText('Open Universal Prompter on the other screen', { timeout: 20_000 })
 })
 
