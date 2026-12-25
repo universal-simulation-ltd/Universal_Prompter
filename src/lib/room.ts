@@ -80,6 +80,8 @@ export class RoomLink {
   send(raw: string): boolean {
     if (this.status !== 'paired' || this.ws?.readyState !== 1) return false
     this.ws.send(raw)
+    // A press that got no answer is how a dead connection is usually found out.
+    if (!this.pong) this.ping(2500)
     return true
   }
 

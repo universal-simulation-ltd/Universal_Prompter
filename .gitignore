@@ -16,3 +16,5 @@ dev-dist
 
 # Internal project notes — not published (matches the other Universal Apps repos)
 CLAUDE.md
+test-results
+playwright-report

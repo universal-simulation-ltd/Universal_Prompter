@@ -19,7 +19,7 @@ const LONG_WAIT_MS = 12_000
 export default function Remote({ code, onLeave }: { code: string | null; onLeave: () => void }) {
   const [joined, setJoined] = useState(code)
   const join = (c: string) => {
-    window.history.replaceState(null, '', remoteUrl(c, window.location.pathname))
+    window.history.replaceState(null, '', remoteUrl(c, window.location.origin + window.location.pathname))
     setJoined(c)
   }
   const forget = () => {
