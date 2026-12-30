@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
 
 const at = (rel: string) => fileURLToPath(new URL(`../../${rel}`, import.meta.url))
-const read = (rel: string) => readFileSync(at(rel), 'utf8')
+const read = (rel: string) => readFileSync(at(rel), 'utf8').replace(/\r\n/g, '\n')
 
 it('the policy allows the inline script exactly as it is written', () => {
   const script = /<script>([\s\S]*?)<\/script>/.exec(read('index.html'))![1]

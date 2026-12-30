@@ -5,6 +5,7 @@ import ReactDOM from 'react-dom/client'
 import { UniversalProvider, installBoxStyles, installButtonStyles, installTabStyles } from '@unisim/sdk'
 import App from './App.tsx'
 import { I18nRoot } from './i18n'
+import { usePrompter } from './stores/prompter'
 import './index.css'
 
 // Nothing here needs an account (`noAccounts`), the anonymous daily count is off
@@ -19,6 +20,9 @@ const universalConfig = {
   cookieDomain: import.meta.env.PROD ? '.unisim.co.uk' : undefined,
   noAccounts: true,
   openCount: false,
+  // The SDK's free Universal ID card, after two minutes: never over the words, nor on
+  // the phone working as the remote.
+  guestPrompt: () => usePrompter.getState().open === null && new URLSearchParams(window.location.search).get('remote') !== '1',
 }
 
 installButtonStyles()
