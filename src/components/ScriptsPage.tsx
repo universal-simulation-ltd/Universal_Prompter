@@ -72,7 +72,7 @@ export default function ScriptsPage({ onFloat, onRemote }: { onFloat: () => void
         />
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600 dark:text-slate-300">
           {nothing
-            ? <button type="button" className="font-medium text-orange-700 underline-offset-2 hover:underline dark:text-orange-400" data-testid="see-example" onClick={() => addExample(t('scripts.example_text'))}>{t('scripts.see_example')}</button>
+            ? <button type="button" className="-my-1.5 py-1.5 font-medium text-orange-700 underline-offset-2 hover:underline dark:text-orange-400" data-testid="see-example" onClick={() => addExample(t('scripts.example_text'))}>{t('scripts.see_example')}</button>
             : <span data-testid="counts" className="tabular-nums">{t.plural('common.words', words)} · {t('scripts.running_time', { time: clock(seconds) })}</span>}
           <Hint id="pause" className="sm:ml-auto">{t('scripts.pause_tip')}</Hint>
         </div>
