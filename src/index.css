@@ -18,9 +18,7 @@ body {
 
 /* iOS zooms in on a focused control under 16px and never zooms back out. */
 @media (pointer: coarse) {
-  input:not([type='checkbox']):not([type='radio']):not([type='range'])
-       :not([type='color']):not([type='file']):not([type='button'])
-       :not([type='submit']):not([type='reset']),
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']):not([type='button']):not([type='submit']):not([type='reset']),
   textarea, select { font-size: max(16px, 1em) !important; }
 }
 
