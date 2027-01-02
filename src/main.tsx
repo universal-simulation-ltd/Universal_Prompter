@@ -21,8 +21,8 @@ const universalConfig = {
   noAccounts: true,
   openCount: false,
   // The SDK's free Universal ID card, after two minutes: never over the words, nor on
-  // the phone working as the remote.
-  guestPrompt: () => usePrompter.getState().open === null && new URLSearchParams(window.location.search).get('remote') !== '1',
+  // the phone working as the remote, nor in another app's frame.
+  guestPrompt: () => usePrompter.getState().open === null && !/[?&](?:remote|panel)=1(?:&|$)/.test(window.location.search),
 }
 
 installButtonStyles()

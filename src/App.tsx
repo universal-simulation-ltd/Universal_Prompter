@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { UniversalAppsNavBar, DEFAULT_UNIVERSAL_APPS_PRODUCTS, UpdateNotice, type AboutAppConfig } from '@unisim/sdk'
 import ProductLogo from './components/Header/ProductLogo.tsx'
 import FloatWindow from './components/FloatWindow.tsx'
+import Panel from './components/Panel.tsx'
 import Prompter from './components/Prompter.tsx'
 import Remote from './components/Remote.tsx'
 import ScriptsPage from './components/ScriptsPage.tsx'
@@ -38,11 +39,16 @@ function remoteFromAddress(): { code: string | null } | null {
   return { code: isValidCode(code) ? code : null }
 }
 
+/** `?panel=1` is the prompter in another app's frame: no bar, no footer, no full screen. */
+const inPanel = (): boolean => new URLSearchParams(window.location.search).get('panel') === '1'
+
 export default function App() {
+  const [panel] = useState(inPanel)
   const [remote, setRemote] = useState(remoteFromAddress)
   if (remote) {
     return <Remote code={remote.code} onLeave={() => { window.history.replaceState(null, '', window.location.pathname); setRemote(null) }} />
   }
+  if (panel) return <Panel />
   return <Screen onRemote={() => { window.history.replaceState(null, '', `${window.location.pathname}?remote=1`); setRemote({ code: null }) }} />
 }
 

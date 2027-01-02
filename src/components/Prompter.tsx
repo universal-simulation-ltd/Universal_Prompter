@@ -15,17 +15,20 @@ import { useT } from '../i18n'
 
 const HIDE_AFTER_MS = 2500
 
+/** The width the text is sized for. A low window (a frame, a short float) gets a phone's text, or it holds two lines. */
+const widthFor = (win: Window): number => (win.innerHeight < 420 ? Math.min(win.innerWidth, 699) : win.innerWidth)
+
 export default function Prompter({ win, float = false, className }: { win: Window; float?: boolean; className?: string }) {
   const t = useT()
   const { mode } = usePrompter()
   const { size, wpm, mirrorH } = useSettings()
-  const [screenWidth, setScreenWidth] = useState(win.innerWidth)
+  const [screenWidth, setScreenWidth] = useState(() => widthFor(win))
   const [picking, setPicking] = useState(false)
   const maySleep = useAwake(true, win.document)
   const root = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const onResize = () => setScreenWidth(win.innerWidth)
+    const onResize = () => setScreenWidth(widthFor(win))
     win.addEventListener('resize', onResize)
     return () => win.removeEventListener('resize', onResize)
   }, [win])

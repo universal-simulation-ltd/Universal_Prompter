@@ -16,6 +16,8 @@ source, no account needed. Served at
 - **A floating window** that stays on top of other windows, to sit under your
   camera (Chrome, Edge and newer Firefox on a computer; an ordinary small window
   elsewhere).
+- **Inside Universal Recorder**: read from your script while the camera records.
+  It is this app in a frame (`/prompter/?panel=1`), on the same address only.
 - **Right-to-left scripts**, paragraph by paragraph.
 - English (UK and US), French, Spanish, Italian, German, Portuguese (Brazil and
   Portugal) and Turkish.
